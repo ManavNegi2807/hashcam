@@ -472,7 +472,8 @@ pub fn verify_with(
     check_semantic(receipt, &mut report);
     check_prompt_security(receipt, &mut report);
     check_anomaly(receipt, &mut report);
-    for dim in [Dimension::MlAssessment] {
+    {
+        let dim = Dimension::MlAssessment;
         if report.status(dim) == Status::Unknown {
             report.note(dim, None, "no records of this kind in the receipt");
         }
@@ -1529,18 +1530,16 @@ fn check_coverage(receipt: &Receipt, report: &mut Report) {
                 "ACTION_AUTHORIZED" => {
                     authorized.insert(action_id);
                 }
-                "ACTION_DISPATCHED" => {
-                    if !authorized.contains(&action_id) {
-                        report.fail(
-                            Dimension::ObservationCoverage,
-                            Some(format!("event at position {position}")),
-                            format!(
-                                "action {action_id} was dispatched with no earlier \
-                                 authorization, so this run is not STEP_GATED"
-                            ),
-                        );
-                        ok = false;
-                    }
+                "ACTION_DISPATCHED" if !authorized.contains(&action_id) => {
+                    report.fail(
+                        Dimension::ObservationCoverage,
+                        Some(format!("event at position {position}")),
+                        format!(
+                            "action {action_id} was dispatched with no earlier \
+                             authorization, so this run is not STEP_GATED"
+                        ),
+                    );
+                    ok = false;
                 }
                 _ => {}
             }
@@ -1702,6 +1701,69 @@ pub fn summarize(report: &Report) -> String {
         Overall::Unsupported => "This build cannot judge that receipt.",
     };
     format!("{overall}\n{caveat}")
+}
+
+/// A stable JSON report, shaped like the verification response in the contracts.
+///
+/// Shared by `abb verify --json` and the WebAssembly verifier, so the two can never disagree.
+#[must_use]
+pub fn report_json(report: &Report, receipt: &Receipt) -> String {
+    let dimensions: Vec<(String, Value)> = Dimension::ALL
+        .iter()
+        .map(|dim| {
+            (
+                dim.as_str().to_owned(),
+                Value::Str(report.status(*dim).as_str().to_owned()),
+            )
+        })
+        .collect();
+    // How much each dimension counts in this report, so a viewer can show it
+    // without keeping its own copy of the table (PROTOCOL.md 16.1).
+    let requirements: Vec<(String, Value)> = Dimension::ALL
+        .iter()
+        .map(|dim| {
+            let word = match report.requirement(*dim) {
+                abb_verify::Requirement::Required => "required",
+                abb_verify::Requirement::Optional => "optional",
+                abb_verify::Requirement::Informational => "informational",
+            };
+            (dim.as_str().to_owned(), Value::Str(word.to_owned()))
+        })
+        .collect();
+    let details: Vec<Value> = report
+        .details
+        .iter()
+        .map(|detail| {
+            let mut entries = vec![
+                (
+                    "dimension".to_owned(),
+                    Value::Str(detail.dimension.as_str().to_owned()),
+                ),
+                ("message".to_owned(), Value::Str(detail.message.clone())),
+            ];
+            if let Some(locator) = &detail.locator {
+                entries.push(("locator".to_owned(), Value::Str(locator.clone())));
+            }
+            Value::Object(entries)
+        })
+        .collect();
+    let value = Value::Object(vec![
+        (
+            "overall".to_owned(),
+            Value::Str(report.overall().as_str().to_owned()),
+        ),
+        ("run_id".to_owned(), Value::Str(receipt.run_id.clone())),
+        ("profile".to_owned(), Value::Str(receipt.profile.clone())),
+        (
+            "declared_coverage".to_owned(),
+            Value::Str(receipt.declared_coverage.clone()),
+        ),
+        ("dimensions".to_owned(), Value::Object(dimensions)),
+        ("requirements".to_owned(), Value::Object(requirements)),
+        ("details".to_owned(), Value::Array(details)),
+    ]);
+    abb_jcs::to_canonical_with(&value, &abb_jcs::Limits::relaxed())
+        .unwrap_or_else(|_| "{\"overall\":\"INTERNAL\"}".to_owned())
 }
 
 #[cfg(test)]

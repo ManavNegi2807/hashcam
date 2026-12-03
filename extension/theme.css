@@ -1,0 +1,114 @@
+/* HashCam "Night Observatory" design tokens.
+   ONE source of truth: ui/theme.css. extension/theme.css is a byte-identical copy (a test checks
+   this), because a Manifest V3 extension may only load its own files.
+
+   Meaning of the colours: amber is HashCam (recording, the primary action, a step held for a person);
+   emerald is VERIFIED, VALID or ALLOWED; crimson is BLOCKED, INVALID or a tampered path; cyan is data
+   (links, the horizon grid, the telemetry bus). The words always say which: "Allowed" is a policy
+   outcome, "VALID" is the offline verifier's verdict. UNKNOWN, PARTIAL, INCOMPLETE and
+   NOT_INDEPENDENT are violet, never green. */
+
+@font-face {
+  font-family: "HC Sans";
+  src: url("vendor/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: optional; /* used only if ready for the first paint: text never jumps when it arrives */
+}
+
+:root {
+  --hc-bg: #080B12;
+  --hc-surface: #101624;
+  --hc-raised: #172033;
+  --hc-line: rgba(255, 255, 255, .09);
+  --hc-text: #F1F5F9;
+  --hc-muted: #94A3B8;
+
+  --hc-gold: #F59E0B;        /* recording, focus, primary buttons */
+  --hc-gold-2: #FBBF24;      /* the bright end of amber: emphasis */
+  --hc-amber-deep: #B45309;  /* the deep end of amber: the REC emblem's lower half */
+  --hc-gold-ink: #1A1204;    /* text on gold */
+  --hc-cyan: #38BDF8;        /* links, data */
+
+  --hc-valid: #10B981;       /* VALID, PASS, VERIFIED, ALLOWED */
+  --hc-invalid: #EF4444;     /* INVALID, FAIL, BLOCKED, a tampered path */
+  --hc-unknown: #B9A7FF;     /* UNKNOWN, PARTIAL, NOT_INDEPENDENT, INCOMPLETE */
+
+  --hc-paper: #F3EEE3;       /* the receipt */
+  --hc-paper-2: #E6DFCF;
+  --hc-paper-ink: #1E2433;
+  --hc-paper-faint: #6F7890;
+
+  --hc-sans: "HC Sans", "Segoe UI", system-ui, sans-serif;
+  --hc-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  --hc-radius: 14px;
+  --hc-glow: 0 0 26px rgba(245, 158, 11, .42);
+  color-scheme: dark;
+}
+
+/* Verdict helpers, shared by the console and the extension. */
+.v-VALID, .d-PASS { color: var(--hc-valid); }
+.v-INVALID, .v-UNREADABLE, .d-FAIL { color: var(--hc-invalid); }
+.v-PARTIAL, .v-INCOMPLETE, .v-UNSUPPORTED, .v-UNKNOWN, .v-NOT_INDEPENDENT,
+.d-UNKNOWN, .d-NOT_INDEPENDENT { color: var(--hc-unknown); }
+.d-NOT_APPLICABLE { color: var(--hc-muted); }
+
+/* Paper-cut: layered paper with a torn edge (style 2). */
+.paper {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(30, 36, 51, .035) 0 1px, transparent 1px 3px),
+    var(--hc-paper);
+  color: var(--hc-paper-ink);
+  font-family: var(--hc-mono);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 2px 0 var(--hc-paper-2), 0 4px 0 #cfc6b2, 0 18px 34px rgba(0, 0, 0, .45);
+}
+.paper::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 12px;
+  background: var(--hc-paper);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+          mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.strip {
+  position: relative;
+  background: var(--hc-paper);
+  clip-path: polygon(0 3%, 6% 0, 14% 4%, 22% 1%, 31% 3%, 40% 0, 52% 3%, 61% 1%, 72% 4%, 83% 0, 92% 3%, 100% 1%,
+                     100% 97%, 93% 100%, 84% 96%, 73% 99%, 62% 97%, 51% 100%, 41% 96%, 30% 99%, 19% 97%, 9% 100%, 0 98%);
+  filter: drop-shadow(0 2px 0 var(--hc-paper-2));
+}
+
+/* Domino reveal (style 8): one tile per verifier dimension. */
+.dominoes { display: flex; flex-wrap: wrap; gap: 8px; perspective: 600px; }
+.domino {
+  width: 30px; height: 54px; border-radius: 6px; background: var(--hc-raised);
+  border: 1px solid var(--hc-line); transform-origin: 50% 100%;
+  display: grid; place-items: center; font: 700 9px var(--hc-mono); color: var(--hc-muted);
+  writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: .06em;
+}
+.domino.d-PASS { background: color-mix(in srgb, var(--hc-valid) 18%, var(--hc-raised)); border-color: color-mix(in srgb, var(--hc-valid) 55%, transparent); color: var(--hc-valid); }
+.domino.d-FAIL { background: color-mix(in srgb, var(--hc-invalid) 22%, var(--hc-raised)); border-color: var(--hc-invalid); color: var(--hc-invalid); }
+.domino.d-UNKNOWN, .domino.d-NOT_INDEPENDENT { color: var(--hc-unknown); border-color: color-mix(in srgb, var(--hc-unknown) 50%, transparent); }
+.domino.fallen { transform: rotateX(78deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Plain-language lines (ui/readable.js). The sentence comes first; the raw record is only ever
+   behind a closed "Technical details" opener, and is replaced by a note when it is sensitive.
+   Allowed is emerald, held is amber, blocked is crimson. */
+.says { --tone: var(--hc-muted); border-left: 3px solid var(--tone); padding: 6px 0 6px 12px; margin: 0; min-width: 0; }
+.says.tone-ok { --tone: var(--hc-valid); }
+.says.tone-hold { --tone: var(--hc-gold); }
+.says.tone-stop { --tone: #FF8A5C; }
+.says.tone-note { --tone: var(--hc-unknown); }
+.says-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.says-badge { font: 700 11px var(--hc-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tone); }
+.says-title { font-weight: 700; overflow-wrap: anywhere; }
+.says-why, .says-note { margin: 2px 0 0; font-size: 13px; color: var(--hc-muted); overflow-wrap: anywhere; }
+.says-note { color: var(--hc-gold); }
+.tech { margin-top: 4px; font-size: 12px; }
+.tech > summary { cursor: pointer; color: var(--hc-muted); }
+.tech-text { margin: 6px 0 0; padding: 8px 10px; max-height: 220px; overflow: auto; background: #060910; border: 1px solid var(--hc-line);
+  border-radius: 8px; font: 11px/1.5 var(--hc-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #CBD5E1; }
+.tech-withheld { margin: 6px 0 0; color: var(--hc-unknown); }

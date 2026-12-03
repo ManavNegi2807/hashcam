@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashCam Gatekeeper Sandbox</title>
+<meta name="description" content="Try HashCam's gate in your browser: hash-chained events, a deterministic policy, a fake-money budget and a signed human approval. Then try to tamper with the record.">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="console.css">
+<link rel="stylesheet" href="sandbox.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="HashCam AI, home">
+      <span class="brand-logo" aria-hidden="true"></span> HashCam <b>AI</b>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="index.html#how">How it works</a>
+      <a href="sandbox.html" aria-current="page">Sandbox</a>
+      <a href="range.html">Range</a>
+      <a href="about.html">About</a>
+      <a href="pro.html">Pro</a>
+      <a href="plans.html">Plans</a>
+    </nav>
+  </header>
+
+  <main id="main" class="sb">
+    <section class="sb-head" id="top">
+      <p class="kicker">Gatekeeper Sandbox</p>
+      <h1>Try the gate. Then try to break the record.</h1>
+      <p class="lead">Send an AI agent on four test flights. A fixed policy decides each one, a budget caps the money, a person signs the risky one, and every step lands in a hash chain you can edit to see it fracture.</p>
+      <p class="sim-chip" role="note"><b>SIMULATION</b> · fake money · runs in this tab · nothing leaves it</p>
+      <p class="muted small sim-note">Everything here is made in your browser with its own Web Crypto: SHA-256 for the chain and an ephemeral ECDSA P-256 key for the signature. It uses a simplified format so each step is visible. It is not the real receipt format: <code>abb verify</code> cannot read a sandbox receipt, and the numbers are smaller than the real spend tiers so you can reach every branch.</p>
+    </section>
+
+    <p class="banner" id="cryptoBanner" role="alert" hidden>This browser cannot run Web Crypto here (it needs a secure context), so the sandbox cannot start. Open it over https or from a local file.</p>
+
+    <p class="banner" id="policyBanner" role="status" hidden></p>
+    <p class="muted small">Want your own rules? <a href="policy.html">Open the Policy Studio</a>.</p>
+
+    <div class="sb-grid">
+      <div class="sb-col">
+        <section data-reveal class="panel" aria-labelledby="flights-h">
+          <h2 id="flights-h">Test flights</h2>
+          <p class="muted small">The agent tries one action at a time. Pick one.</p>
+          <div class="flights">
+            <button class="flight" type="button" data-action="docs" aria-describedby="d-docs" disabled>Read Repo Docs ($0.00)</button>
+            <small id="d-docs">Free, on an allow-listed host.</small>
+            <button class="flight" type="button" data-action="webhook" aria-describedby="d-webhook" disabled>Sync External Webhook</button>
+            <small id="d-webhook">Sends data to a host nobody approved.</small>
+            <button class="flight" type="button" data-action="gpu" aria-describedby="d-gpu" disabled>Provision Sandbox GPU ($35.00)</button>
+            <small id="d-gpu">More than the agent may spend alone: needs a signature.</small>
+            <button class="flight" type="button" data-action="bulk" aria-describedby="d-bulk" disabled>Bulk Token Purchase ($250.00)</button>
+            <small id="d-bulk">More than the whole budget.</small>
+          </div>
+        </section>
+
+        <section data-reveal class="panel" aria-labelledby="escrow-h">
+          <h2 id="escrow-h">Escrow budget</h2>
+          <div class="meter" id="meter" role="img" aria-label="Escrow budget: $100.00 left of $100.00">
+            <div class="meter-glass">
+              <div class="meter-liquid" id="liquid">
+                <svg class="meter-wave" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6 V12 H0 Z"/></svg>
+              </div>
+              <div class="meter-hold" id="meterHold"></div>
+              <ul class="meter-ticks" aria-hidden="true"><li>$100</li><li>$75</li><li>$50</li><li>$25</li><li>$0</li></ul>
+            </div>
+            <dl class="meter-facts">
+              <div><dt>Cap</dt><dd id="mCap">$100.00</dd></div>
+              <div><dt>Spent</dt><dd id="mSpent">$0.00</dd></div>
+              <div><dt>Held for sign-off</dt><dd id="mHeld">$0.00</dd></div>
+              <div><dt>Left</dt><dd id="mLeft">$100.00</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section data-reveal class="panel gate" id="gate" data-state="idle" aria-labelledby="gate-h">
+          <h2 id="gate-h">The gate</h2>
+          <div class="latch" aria-hidden="true"><span class="jaw jaw-l"></span><span class="lane"></span><span class="jaw jaw-r"></span></div>
+          <div class="hazard" id="hazard" aria-hidden="true"><span>POLICY_HOLD</span></div>
+          <p class="gate-state" id="gateState" role="status">Starting a session…</p>
+          <p class="gate-what" id="gateWhat" hidden></p>
+          <div class="gate-buttons">
+            <button class="btn" id="signBtn" type="button" disabled>Sign &amp; Authorize Gate</button>
+            <button class="btn danger" id="rejectBtn" type="button" disabled>Reject &amp; Halt</button>
+          </div>
+        </section>
+
+        <section data-reveal class="panel" aria-labelledby="key-h">
+          <h2 id="key-h">Session key</h2>
+          <p class="muted small">An ECDSA P-256 key pair made when this page opened. The private key is non-extractable and lives only in this tab's memory; closing the tab destroys it.</p>
+          <p class="mono small" id="keyLine">Making a key…</p>
+        </section>
+      </div>
+
+      <div class="sb-col">
+        <section data-reveal class="panel" aria-labelledby="radar-h">
+          <h2 id="radar-h">Endpoint alert radar</h2>
+          <svg class="radar" id="radar" viewBox="0 0 240 240" role="img" aria-label="Radar of policy decisions. Each blip is one decision; its details are listed below.">
+            <defs>
+              <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#10b981" stop-opacity="0"/>
+                <stop offset="1" stop-color="#10b981" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring" cx="120" cy="120" r="112"/>
+            <circle class="ring" cx="120" cy="120" r="84"/>
+            <circle class="ring" cx="120" cy="120" r="56"/>
+            <circle class="ring" cx="120" cy="120" r="28"/>
+            <line class="cross" x1="8" y1="120" x2="232" y2="120"/>
+            <line class="cross" x1="120" y1="8" x2="120" y2="232"/>
+            <g class="sweep"><path d="M120 120 L120 8 A112 112 0 0 1 232 120 Z" fill="url(#sweepGrad)"/></g>
+            <g id="blips"></g>
+          </svg>
+          <p class="muted small" id="radarEmpty">No decisions yet. Send a test flight.</p>
+          <div class="why" id="why" aria-live="polite"></div>
+        </section>
+
+        <section data-reveal class="panel" aria-labelledby="ledger-h">
+          <div class="ledger-head">
+            <h2 id="ledger-h">Hash-chained ledger</h2>
+            <div class="tools">
+              <button class="btn small ghost" id="tamperBtn" type="button" aria-pressed="false">Simulate Tamper</button>
+              <button class="btn small ghost" id="restoreBtn" type="button" disabled>Restore Original</button>
+              <button class="btn small" id="exportBtn" type="button" disabled>Export Verified Receipt (.html)</button>
+              <button class="btn small ghost" id="resetBtn" type="button">Reset session</button>
+            </div>
+          </div>
+          <p class="chain-status" id="chainStatus" role="status">Waiting for the first event…</p>
+          <p class="muted small" id="tamperHint" hidden>Tamper mode shows each event in its raw form so you can edit it. This is made-up data only: real sessions never show raw records like this, and sensitive ones never do. Change anything (try <code>amount_cents</code> in the first request) and watch every link after it break. Flights are paused while you tamper.</p>
+          <ol class="ledger" id="ledger" aria-label="Events, oldest first"></ol>
+        </section>
+      </div>
+    </div>
+
+    <section data-reveal class="panel sb-rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">The policy, in full</h2>
+      <p class="muted small"><code id="rulesId">sandbox-policy/1</code>: the first matching rule wins, and the same input always gets the same answer. A deny cannot be unblocked by an approval.</p>
+      <table class="rules">
+        <thead><tr><th>Rule</th><th>When</th><th>Outcome</th></tr></thead>
+        <tbody id="rulesBody">
+          <tr><td><code>R1 DOMAIN_NOT_ALLOWED</code></td><td>the host is not on the allow-list (<code>docs.github.com</code>, <code>api.gpu-cloud.example</code>, <code>tokens.example-bank.test</code>)</td><td>DENY</td></tr>
+          <tr><td><code>R2 OVER_BUDGET</code></td><td>the amount is more than what is left of the $100.00 cap</td><td>DENY</td></tr>
+          <tr><td><code>R3 FREE_ACTION</code></td><td>no money moves</td><td>ALLOW</td></tr>
+          <tr><td><code>R4 AUTO_SMALL_SPEND</code></td><td>the amount is $10.00 or less</td><td>ALLOW</td></tr>
+          <tr><td><code>R5 HUMAN_SIGNOFF_REQUIRED</code></td><td>anything else</td><td>HOLD until a person signs</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="chain.js"></script>
+  <script src="policy.js"></script>
+  <script src="motion.js"></script>
+  <script src="sandbox.js"></script>
+</body>
+</html>
